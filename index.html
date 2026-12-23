@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GradeOwl: grades, GPA and finals for Leander ISD students</title>
+<meta name="description" content="A free iPhone app that shows your Home Access Center grades, estimates your GPA with Leander ISD's rules, and finds the score you need on a final. No ads.">
+<link rel="canonical" href="https://gurutej11-web.github.io/gradeowl/">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="theme-color" content="#14402F">
+<meta name="apple-itunes-app" content="app-id=6849879610">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GradeOwl: your grades, GPA and finals in one app">
+<meta property="og:description" content="A free iPhone app for Leander ISD students and parents. No ads.">
+<meta property="og:url" content="https://gurutej11-web.github.io/gradeowl/">
+<meta property="og:image" content="https://gurutej11-web.github.io/gradeowl/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root { --pine:#1F6B4F; --deep:#14402F; --mint:#A9E3C6; --pale:#DDEBE4; --paper:#F1F4F3; --ink:#151B19; --muted:#4E5653; --line:#D3DBD7; color-scheme:light; }
+* { box-sizing:border-box; min-width:0; }
+html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:clip; }
+h1,h2,h3,p,ul { margin:0; }
+h1,h2 { font-weight:800; letter-spacing:-.03em; line-height:1.04; text-wrap:balance; }
+h1 { font-size:clamp(2.6rem,6vw,4.4rem); }
+h2 { font-size:clamp(2rem,4.2vw,3.1rem); }
+h3 { font-size:1.12rem; line-height:1.3; letter-spacing:-.01em; }
+a { color:inherit; }
+img { display:block; max-width:100%; height:auto; }
+:focus-visible { outline:3px solid var(--mint); outline-offset:3px; border-radius:8px; }
+.light :focus-visible { outline-color:var(--pine); }
+.in { width:min(1120px,100% - 40px); margin-inline:auto; }
+.deep { background:var(--deep); color:#fff; }
+.pine { background:var(--pine); color:#fff; }
+.pale { background:var(--pale); }
+.lead { font-size:clamp(1.1rem,1.7vw,1.3rem); line-height:1.5; }
+
+.skip { position:absolute; left:-999px; }
+.skip:focus { left:16px; top:12px; background:#fff; color:var(--ink); padding:10px 16px; z-index:9; border-radius:8px; }
+.top { display:flex; align-items:center; gap:28px; padding-block:18px; }
+.brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.25rem; letter-spacing:-.02em; text-decoration:none; margin-right:auto; }
+.brand img { width:36px; height:36px; border-radius:9px; }
+.top nav { display:flex; gap:26px; }
+.top nav a, .foot a { text-decoration:none; }
+.top nav a:hover, .foot a:hover { text-decoration:underline; text-underline-offset:4px; }
+.btn { display:inline-flex; align-items:center; justify-content:center; min-height:54px; padding:0 26px; border-radius:16px; background:var(--mint); color:#0E3022; font-weight:700; font-size:1.06rem; text-decoration:none; white-space:nowrap; transition:background .15s; }
+.btn:hover { background:#C3EFD9; }
+.btn.small { min-height:44px; padding:0 18px; border-radius:12px; font-size:.98rem; }
+
+.hero { overflow:hidden; }
+.hero .grid { display:grid; grid-template-columns:1.02fr 1fr; gap:48px; align-items:center; }
+.copy { padding-block:56px 88px; }
+.copy .lead { margin:22px 0 32px; color:#DCEBE4; max-width:31em; }
+.copy small { display:block; margin-top:16px; font-size:.95rem; color:#BFD8CC; }
+.phones { position:relative; align-self:stretch; min-height:min(620px,54vw); }
+.phone { background:#0B100E; padding:9px; border-radius:46px; box-shadow:0 0 0 1.5px #3E4A45, 0 26px 60px rgba(3,22,15,.38); }
+.phone img { border-radius:38px; width:100%; }
+.phones .phone { position:absolute; width:min(306px,60%); }
+.phones .a { left:0; top:44px; z-index:2; }
+.phones .b { right:0; top:128px; }
+
+.row { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; padding-block:84px 0; }
+.row .words { padding-bottom:84px; max-width:30em; }
+.row .words p { margin-top:18px; }
+.row .words ul { margin-top:22px; }
+.crop { height:540px; display:flex; justify-content:center; padding-top:4px; clip-path:inset(-60px -100vw 0); }
+.crop .phone { width:320px; flex:none; align-self:flex-start; }
+.flip .words { order:2; }
+.muted { color:var(--muted); }
+.deep .soft, .pine .soft { color:#DCEBE4; }
+.ticks { list-style:none; padding:0; display:grid; gap:10px; }
+.ticks li { position:relative; padding-left:32px; }
+.ticks li::before { content:""; position:absolute; left:3px; top:.42em; width:15px; height:7px; border:solid currentColor; border-width:0 0 3px 3px; transform:rotate(-45deg); color:var(--pine); }
+.deep .ticks li::before, .pine .ticks li::before { color:var(--mint); }
+
+.sec { padding-block:84px; }
+.path { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:18px; margin-top:40px; }
+.path > div { background:rgba(255,255,255,.1); border-radius:22px; padding:26px 28px; min-height:100%; }
+.path strong { display:block; font-size:1.3rem; letter-spacing:-.02em; }
+.path svg { width:64px; height:24px; }
+.none { margin-top:18px; font-size:1.06rem; }
+.facts { display:grid; grid-template-columns:repeat(3,1fr); gap:32px; margin-top:44px; padding-top:32px; border-top:1px solid rgba(255,255,255,.25); }
+.facts p { margin-top:6px; }
+
+.more { display:grid; grid-template-columns:repeat(3,1fr); gap:0 48px; margin-top:36px; }
+.more div { padding:20px 0; border-top:1px solid #B9CDC3; }
+.more p { color:var(--muted); margin-top:2px; font-size:1rem; }
+
+.qa { display:grid; grid-template-columns:1fr 1.6fr; gap:56px; }
+details { border-top:1px solid var(--line); }
+details:last-child { border-bottom:1px solid var(--line); }
+summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; gap:20px; padding:19px 0; font-weight:700; font-size:1.1rem; }
+summary::-webkit-details-marker { display:none; }
+summary::after { content:""; flex:none; width:10px; height:10px; margin:6px 4px 0; border:solid var(--pine); border-width:0 2.5px 2.5px 0; transform:rotate(45deg); }
+details[open] summary::after { transform:rotate(225deg); margin-top:11px; }
+details p { padding:0 40px 22px 0; color:var(--muted); }
+
+.end { overflow:hidden; }
+.end .in { display:grid; grid-template-columns:1.2fr 1fr; gap:40px; align-items:end; }
+.end .words { padding-block:84px; }
+.end .lead { margin:18px 0 30px; }
+.owl { width:min(390px,100%); justify-self:center; display:block; margin-bottom:-90px; }
+
+.foot { padding-block:40px 48px; font-size:.98rem; color:#C9DDD3; }
+.foot .links { display:flex; flex-wrap:wrap; gap:6px 28px; margin-bottom:22px; color:#fff; }
+.foot .links a { padding-block:8px; }
+.foot p + p { margin-top:8px; }
+
+@media (max-width:860px) {
+  .top nav { display:none; }
+  .hero .grid, .row, .qa, .end .in { grid-template-columns:minmax(0,1fr); gap:0; }
+  .copy { padding-block:30px 40px; }
+  .phones { min-height:0; height:min(430px,92vw); width:min(480px,100%); margin-inline:auto; }
+  .phones .phone { width:56%; border-radius:34px; padding:6px; }
+  .phones .phone img { border-radius:28px; }
+  .phones .a { top:0; } .phones .b { top:52px; }
+  .row { padding-top:60px; }
+  .row .words { padding-bottom:36px; }
+  .flip .words { order:0; }
+  .crop { height:450px; }
+  .crop .phone { width:min(290px,84%); }
+  .sec { padding-block:60px; }
+  .path { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .path svg { transform:rotate(90deg); justify-self:center; margin-block:18px; }
+  .facts, .more { grid-template-columns:minmax(0,1fr); }
+  .facts { gap:22px; }
+  .qa { gap:28px; }
+  .end .words { padding-block:60px 36px; }
+  .owl { width:260px; margin-bottom:-60px; }
+}
+@media (max-width:420px) { .btn:not(.small) { width:100%; } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .btn { transition:none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="deep hero">
+  <header class="in top">
+    <a class="brand" href="./"><img src="img/icon.png" alt="" width="36" height="36">GradeOwl</a>
+    <nav aria-label="Main"><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#questions">Questions</a></nav>
+    <a class="btn small" href="https://apps.apple.com/us/app/gradeowl-grades-gpa/id6849879610">Get the app</a>
+  </header>
+  <div class="in grid">
+    <div class="copy">
+      <h1>Your grades, GPA and finals in one app.</h1>
+      <p class="lead">GradeOwl turns Home Access Center into something you can read in seconds. It’s made for Leander ISD students and parents.</p>
+      <a class="btn" href="https://apps.apple.com/us/app/gradeowl-grades-gpa/id6849879610">Download on the App Store</a>
+      <small>Free for iPhone. No ads.</small>
+    </div>
+    <div class="phones">
+      <div class="phone a"><img src="img/1-grades.jpg" width="780" height="1695" alt="The Grades screen, with an average, letter grade and recent change for each class"></div>
+      <div class="phone b"><img src="img/4-gpa-what-if.jpg" width="780" height="1695" alt="A GPA what-if. Raising one class from 85 to 90 moves the weighted GPA from 4.679 to 4.700"></div>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+<div id="features" class="light">
+  <section class="in row">
+    <div class="words">
+      <h2>Try a score before you get it.</h2>
+      <p class="lead muted">Change any grade, or add one that hasn’t been posted, and watch your average move. Your real grades stay the same.</p>
+      <ul class="ticks">
+        <li>See what a 96 on the next test would do</li>
+        <li>Do the same with your GPA, by semester or cycle</li>
+      </ul>
+    </div>
+    <div class="crop"><div class="phone"><img loading="lazy" src="img/2-class-what-if.jpg" width="780" height="1695" alt="A what-if for AP Chemistry. Changing a test from 79 to 96 moves the average from 83.1 to 88.2"></div></div>
+  </section>
+</div>
+
+<div class="pale light">
+  <section class="in row flip">
+    <div class="words">
+      <h2>Your GPA, the Leander ISD way.</h2>
+      <p class="lead muted">GradeOwl follows the district’s published rules, so your classes count at the right level.</p>
+      <ul class="ticks">
+        <li>Weighted and unweighted, side by side</li>
+        <li>Level I, II and III classes on their own scales</li>
+        <li>The exact math, so you can check it yourself</li>
+      </ul>
+    </div>
+    <div class="crop"><div class="phone"><img loading="lazy" src="img/3-gpa.jpg" width="780" height="1695" alt="The GPA screen, showing a weighted GPA of 4.679 and an unweighted GPA of 3.767"></div></div>
+  </section>
+</div>
+
+<div class="light">
+  <section class="in row">
+    <div class="words">
+      <h2>Know the score you need on the final.</h2>
+      <p class="lead muted">Pick a class to see what it takes to finish with an A, a B or a C. Then try your own score and see the semester grade it gives you.</p>
+    </div>
+    <div class="crop"><div class="phone"><img loading="lazy" src="img/5-finals.jpg" width="780" height="1695" alt="The Finals screen for AP English Language. A 69 on the final is enough for an A"></div></div>
+  </section>
+</div>
+
+<section id="privacy" class="pine">
+  <div class="in sec">
+    <h2>Your login stays on your phone.</h2>
+    <p class="lead soft" style="margin-top:16px;max-width:38em">There’s no GradeOwl account and no GradeOwl server holding your grades. Your phone talks straight to HAC.</p>
+    <div class="path">
+      <div><strong>Your iPhone</strong><span class="soft">Keeps your login in the Keychain, Apple’s secure storage, along with your grades</span></div>
+      <svg viewBox="0 0 64 24" fill="none" stroke="#A9E3C6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h58M52 4l9 8-9 8M12 4l-9 8 9 8"/></svg>
+      <div><strong>Your district’s HAC site</strong><span class="soft">The only place your login is sent</span></div>
+    </div>
+    <div class="facts">
+      <div><h3>The developer never sees it</h3><p class="soft">Not your login, and not your grades.</p></div>
+      <div><h3>No ads or tracking</h3><p class="soft">Nothing is collected and nothing is sold.</p></div>
+      <div><h3>Lock it with Face ID</h3><p class="soft">Alerts name the class but never show the score.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pale light">
+  <div class="in sec">
+    <h2>More than just your averages.</h2>
+    <div class="more">
+      <div><h3>Report cards</h3><p>Every posted grade, class by class.</p></div>
+      <div><h3>Transcript</h3><p>Past classes and grades in one place.</p></div>
+      <div><h3>Missing work</h3><p>See what’s missing right under the class.</p></div>
+      <div><h3>Schedule and attendance</h3><p>Easy to read on a phone.</p></div>
+      <div><h3>More than one student</h3><p>Parents can switch between their kids.</p></div>
+      <div><h3>GPA report</h3><p>Save it or share it as a PDF.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="questions" class="light">
+  <div class="in sec qa">
+    <div><h2>Questions</h2><p class="muted" style="margin-top:14px">Still stuck? See <a href="support.html">help and support</a> or email <a href="mailto:gradeowl.support@gmail.com" style="overflow-wrap:anywhere">gradeowl.support@gmail.com</a>.</p></div>
+    <div>
+      <details open><summary>Is it really free?</summary><p>Yes. Every feature is free, with no ads and nothing to buy.</p></details>
+      <details><summary>Is GradeOwl from Leander ISD?</summary><p>No. It’s an independent app made by a student. Leander ISD and PowerSchool didn’t make, approve or endorse it.</p></details>
+      <details><summary>Is my HAC password safe?</summary><p>It’s stored in your iPhone’s Keychain and sent only to the HAC site you choose. The developer never receives it. You can erase everything from Settings at any time. The <a href="privacy.html">privacy policy</a> has the details.</p></details>
+      <details><summary>Can I try it without signing in?</summary><p>Yes. Choose “Look around with sample grades” on the first screen, or type in your own grades by hand.</p></details>
+      <details><summary>Is the GPA official?</summary><p>No, it’s an estimate. It follows Leander ISD’s published rules, but HAC, your transcript and your counselor have the official numbers.</p></details>
+      <details><summary>Does it work for other districts?</summary><p>You can pick another district’s HAC site, but the GPA rules are built for Leander ISD and may be wrong somewhere else.</p></details>
+      <details><summary>Is there an Android version?</summary><p>Not yet. GradeOwl is only on iPhone right now.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="pine end">
+  <div class="in">
+    <div class="words">
+      <h2>Made by a student, for students.</h2>
+      <p class="lead soft">Take a look around with sample grades first, then sign in when you’re ready.</p>
+      <a class="btn" href="https://apps.apple.com/us/app/gradeowl-grades-gpa/id6849879610">Download on the App Store</a>
+    </div>
+    <svg class="owl" viewBox="190 210 644 616" aria-hidden="true"><path fill="#fff" d="M250 226C330 300 430 316 512 316S694 300 774 226C810 310 820 420 820 520 820 700 690 812 512 812S204 700 204 520C204 420 214 310 250 226Z"/><g fill="#1F6B4F"><circle cx="378" cy="506" r="116"/><circle cx="646" cy="506" r="116"/><path d="M458 600Q512 573 566 600 558 664 512 706 466 664 458 600Z"/></g><g fill="#fff"><circle cx="378" cy="506" r="76"/><circle cx="646" cy="506" r="76"/></g><g fill="#1F6B4F"><circle cx="394" cy="500" r="42"/><circle cx="662" cy="500" r="42"/></g></svg>
+  </div>
+</section>
+
+<footer class="deep">
+  <div class="in foot">
+    <div class="links"><a href="support.html">Help</a><a href="privacy.html">Privacy policy</a><a href="https://www.instagram.com/grade_owl/">Instagram</a><a href="mailto:gradeowl.support@gmail.com">Contact</a></div>
+    <p>Made by Gurutej Bandla. Screens show version 1.1 with sample grades for a made-up student.</p>
+    <p>GradeOwl is an independent app. It is not made, approved or endorsed by Leander ISD or PowerSchool. Grades and GPA are unofficial.</p>
+  </div>
+</footer>
+</body>
+</html>
